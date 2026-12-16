@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommunityConnect — интерактивный прототип</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SVG-спрайт иконок -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-vote" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2.8.3 4.5 2 4.5 4.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M15 12h.01"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 21c0-9 5-16 15-16 0 10-6 15-15 16z"/><path d="M5 21c3-6 7-9 11-11"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+</svg>
+
+<div class="stage">
+  <div class="phone-wrap">
+    <div class="phone" id="phone">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="sb-icons" aria-hidden="true">
+          <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 11.5l2.4-2.8a3.5 3.5 0 0 0-4.8 0z"/><path d="M2.6 5.4a7.8 7.8 0 0 1 10.8 0l-1.6 1.7a5.5 5.5 0 0 0-7.6 0z"/></svg>
+          <svg viewBox="0 0 26 12" width="25" height="11"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="18" height="7" rx="1.5"/><path d="M24 4v4"/></svg>
+        </span>
+      </div>
+
+      <!-- ============ S00 ВХОД ============ -->
+      <section class="screen" data-screen="s00" id="s00">
+        <div class="content center-col">
+          <div class="brand">
+            <div class="logo-badge">CC</div>
+            <h1 class="brand-name">CommunityConnect</h1>
+            <p class="brand-sub">Ваш дом — ваше сообщество</p>
+          </div>
+          <form class="auth-form" id="loginForm" novalidate>
+            <label class="field-label" for="loginId">Телефон или e-mail</label>
+            <input class="input" id="loginId" type="text" placeholder="+375 (29) 000-00-00" autocomplete="username">
+            <button class="btn btn-primary btn-block" type="submit" id="btnLogin">Войти</button>
+          </form>
+          <button class="link-btn" type="button" id="btnSimpleLogin">Упрощённый вход для старших</button>
+          <div class="divider"><span>или</span></div>
+          <button class="btn btn-outline btn-block" type="button" id="btnRegister">Зарегистрироваться</button>
+          <p class="legal">Нажимая «Войти», вы соглашаетесь с правилами сервиса и политикой обработки персональных данных.</p>
+        </div>
+      </section>
+
+      <!-- ============ S01 ГЛАВНАЯ ============ -->
+      <section class="screen" data-screen="s01" id="s01">
+        <div class="topbar">
+          <span class="topbar-spacer"></span>
+          <h2 class="topbar-title">Главная</h2>
+          <button class="icon-btn" type="button" data-toast="Уведомления: заявка № 2026-000123 в работе"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+        </div>
+        <div class="content has-nav">
+          <div class="house-card">
+            <div class="house-icon"><svg class="ic"><use href="#i-home"/></svg></div>
+            <div class="house-info">
+              <div class="house-addr">ул. Козлова, 12</div>
+              <div class="house-sub">кв. 45 · УК «Центральная»</div>
+            </div>
+            <button class="chip-btn" type="button" data-toast="Переключение домов появится в следующих версиях">Сменить</button>
+          </div>
+
+          <div class="greeting">
+            <h3>Добрый день, Анна!</h3>
+            <p>Что нового в вашем доме?</p>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-card quick-primary" type="button" data-goto="s03">
+              <span class="q-ic"><svg class="ic"><use href="#i-plus-circle"/></svg></span>
+              <span class="q-title">Создать заявку</span>
+              <span class="q-sub">в управляющую компанию</span>
+            </button>
+            <button class="quick-card" type="button" data-toast="Раздел «Голосования» будет реализован в следующих заданиях">
+              <span class="q-ic q-ic-blue"><svg class="ic"><use href="#i-vote"/></svg></span>
+              <span class="q-title">Голосования</span>
+              <span class="q-sub">1 активное</span>
+            </button>
+            <button class="quick-card" type="button" data-toast="Раздел «Объявления» будет реализован в следующих заданиях">
+              <span class="q-ic q-ic-amber"><svg class="ic"><use href="#i-megaphone"/></svg></span>
+              <span class="q-title">Объявления</span>
+              <span class="q-sub">от УК и соседей</span>
+            </button>
+            <button class="quick-card" type="button" data-toast="Раздел «Соседи» будет реализован в следующих заданиях">
+              <span class="q-ic q-ic-green"><svg class="ic"><use href="#i-users"/></svg></span>
+              <span class="q-title">Соседи</span>
+              <span class="q-sub">128 жителей</span>
+            </button>
+          </div>
+
+          <div class="section-head">
+            <h4>Лента дома</h4>
+            <button class="text-btn" type="button" data-toast="Показаны последние события дома">Все</button>
+          </div>
+
+          <div class="feed-card">
+            <div class="feed-top"><span class="feed-cat">Заявка · Сантехника</span><span class="chip chip-warn">В работе</span></div>
+            <div class="feed-title">Замена лампы в подъезде</div>
+            <div class="feed-text">Мастер работает сегодня с 14:00 до 16:00.</div>
+            <div class="feed-foot"><span class="avatar av-s">А</span><span>Анна, 2 часа назад</span></div>
+          </div>
+          <div class="feed-card">
+            <div class="feed-top"><span class="feed-cat">Событие · Двор</span><span class="chip chip-info">12 апреля</span></div>
+            <div class="feed-title">Субботник во дворе</div>
+            <div class="feed-text">Собираемся у первого подъезда в 10:00. Перчатки и мешки выдадим.</div>
+            <div class="feed-foot"><span class="avatar av-g">С</span><span>Совет дома, вчера</span></div>
+          </div>
+        </div>
+        <nav class="bottom-nav">
+          <button class="nav-item active" type="button" data-nav="s01"><svg class="ic"><use href="#i-home"/></svg><span>Главная</span></button>
+          <button class="nav-item" type="button" data-nav="s02"><svg class="ic"><use href="#i-list"/></svg><span>Заявки</span></button>
+          <button class="nav-item" type="button" data-toast="Раздел «Чат» будет реализован в следующих заданиях"><svg class="ic"><use href="#i-chat"/></svg><span>Чат</span></button>
+          <button class="nav-item" type="button" data-toast="Раздел «Профиль» будет реализован в следующих заданиях"><svg class="ic"><use href="#i-user"/></svg><span>Профиль</span></button>
+        </nav>
+      </section>
+
+      <!-- ============ S02 МОИ ЗАЯВКИ ============ -->
+      <section class="screen" data-screen="s02" id="s02">
+        <div class="topbar">
+          <span class="topbar-spacer"></span>
+          <h2 class="topbar-title">Мои заявки</h2>
+          <button class="icon-btn" type="button" data-toast="Уведомления: заявка № 2026-000123 в работе"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+        </div>
+        <div class="content has-nav">
+          <div class="tabs" role="tablist">
+            <button class="tab active" type="button" data-tab="active">Активные <span class="tab-count" id="cntActive">2</span></button>
+            <button class="tab" type="button" data-tab="done">Выполненные <span class="tab-count" id="cntDone">1</span></button>
+          </div>
+          <div class="filters" id="filters">
+            <button class="filter active" type="button" data-filter="all">Все</button>
+            <button class="filter" type="button" data-filter="Сантехника">Сантехника</button>
+            <button class="filter" type="button" data-filter="Электрика">Электрика</button>
+            <button class="filter" type="button" data-filter="Ремонт подъезда">Ремонт подъезда</button>
+          </div>
+          <div class="req-list" id="reqList"></div>
+        </div>
+        <button class="fab" type="button" data-goto="s03" aria-label="Создать заявку"><svg class="ic"><use href="#i-plus"/></svg></button>
+        <nav class="bottom-nav">
+          <button class="nav-item" type="button" data-nav="s01"><svg class="ic"><use href="#i-home"/></svg><span>Главная</span></button>
+          <button class="nav-item active" type="button" data-nav="s02"><svg class="ic"><use href="#i-list"/></svg><span>Заявки</span></button>
+          <button class="nav-item" type="button" data-toast="Раздел «Чат» будет реализован в следующих заданиях"><svg class="ic"><use href="#i-chat"/></svg><span>Чат</span></button>
+          <button class="nav-item" type="button" data-toast="Раздел «Профиль» будет реализован в следующих заданиях"><svg class="ic"><use href="#i-user"/></svg><span>Профиль</span></button>
+        </nav>
+      </section>
+
+      <!-- ============ S03 КАТЕГОРИЯ ============ -->
+      <section class="screen" data-screen="s03" id="s03">
+        <div class="topbar">
+          <button class="icon-btn" type="button" data-back><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title">Новая заявка</h2>
+          <span class="topbar-spacer"></span>
+        </div>
+        <div class="content">
+          <div class="steps">
+            <div class="step active"><span>1</span><small>Категория</small></div>
+            <div class="step-line"></div>
+            <div class="step"><span>2</span><small>Описание</small></div>
+            <div class="step-line"></div>
+            <div class="step"><span>3</span><small>Проверка</small></div>
+          </div>
+          <h3 class="h-screen">Что случилось?</h3>
+          <p class="sub">Выберите категорию проблемы — так заявка быстрее попадёт к нужному специалисту.</p>
+          <div class="search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input id="catSearch" type="text" placeholder="Найти категорию" autocomplete="off">
+          </div>
+          <div class="cat-list" id="catList">
+            <button class="cat-row" type="button" data-cat="Сантехника" data-keys="сантехника кран труба вода течь смеситель унитаз ванна">
+              <span class="cat-ic ic-blue"><svg class="ic"><use href="#i-drop"/></svg></span>
+              <span class="cat-text"><b>Сантехника</b><small>Кран, труба, смеситель, ванна</small></span>
+              <span class="radio"></span>
+            </button>
+            <button class="cat-row" type="button" data-cat="Электрика" data-keys="электрика свет лампа розетка проводка щиток">
+              <span class="cat-ic ic-amber"><svg class="ic"><use href="#i-bolt"/></svg></span>
+              <span class="cat-text"><b>Электрика</b><small>Свет, розетка, проводка, щиток</small></span>
+              <span class="radio"></span>
+            </button>
+            <button class="cat-row" type="button" data-cat="Ремонт подъезда" data-keys="ремонт подъезда дверь лестница лифт окно стены">
+              <span class="cat-ic ic-violet"><svg class="ic"><use href="#i-door"/></svg></span>
+              <span class="cat-text"><b>Ремонт подъезда</b><small>Дверь, лестница, лифт, окна</small></span>
+              <span class="radio"></span>
+            </button>
+            <button class="cat-row" type="button" data-cat="Благоустройство" data-keys="благоустройство двор парковка озеленение детская площадка">
+              <span class="cat-ic ic-green"><svg class="ic"><use href="#i-leaf"/></svg></span>
+              <span class="cat-text"><b>Благоустройство</b><small>Двор, парковка, озеленение</small></span>
+              <span class="radio"></span>
+            </button>
+            <button class="cat-row" type="button" data-cat="Другое" data-keys="другое иная проблема вопрос">
+              <span class="cat-ic ic-gray"><svg class="ic"><use href="#i-dots"/></svg></span>
+              <span class="cat-text"><b>Другое</b><small>Иная проблема или вопрос</small></span>
+              <span class="radio"></span>
+            </button>
+          </div>
+          <p class="empty" id="catEmpty" hidden>Ничего не найдено. Попробуйте другое слово.</p>
+        </div>
+        <div class="footer-cta">
+          <button class="btn btn-primary btn-block" type="button" id="btnCatNext" disabled>Далее</button>
+          <p class="hint">Шаг 1 из 3</p>
+        </div>
+      </section>
+
+      <!-- ============ S04 ОПИСАНИЕ ============ -->
+      <section class="screen" data-screen="s04" id="s04">
+        <div class="topbar">
+          <button class="icon-btn" type="button" data-goto="s03"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title">Описание</h2>
+          <span class="topbar-spacer"></span>
+        </div>
+        <div class="content">
+          <div class="steps">
+            <div class="step done"><span>1</span><small>Категория</small></div>
+            <div class="step-line done"></div>
+            <div class="step active"><span>2</span><small>Описание</small></div>
+            <div class="step-line"></div>
+            <div class="step"><span>3</span><small>Проверка</small></div>
+          </div>
+          <h3 class="h-screen">Опишите проблему</h3>
+          <p class="sub">Чем подробнее описание и фото, тем точнее мастер подготовится к визиту.</p>
+
+          <div class="field">
+            <label class="field-label" for="descInput">Что произошло?</label>
+            <textarea class="textarea" id="descInput" maxlength="500" placeholder="Например: протекает смеситель на кухне, вода капает под мойку..."></textarea>
+            <div class="counter"><span id="descCount">0</span>/500</div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Фотографии <span class="label-note">до 5 шт., необязательно</span></div>
+            <div class="photo-grid" id="photoGrid"></div>
+            <input type="file" id="photoInput" accept="image/*" multiple hidden>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Где находится проблема</div>
+            <div class="addr-grid">
+              <div><label class="sublabel" for="inEntrance">Подъезд</label><input class="input" id="inEntrance" inputmode="numeric" placeholder="2"></div>
+              <div><label class="sublabel" for="inFloor">Этаж</label><input class="input" id="inFloor" inputmode="numeric" placeholder="5"></div>
+              <div><label class="sublabel" for="inApt">Квартира</label><input class="input" id="inApt" inputmode="numeric" placeholder="45"></div>
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="notifyNeighbors" checked>
+            <span>Сообщить соседям о заявке</span>
+          </label>
+
+          <div class="form-error" id="descError" hidden></div>
+        </div>
+        <div class="footer-cta">
+          <button class="btn btn-primary btn-block" type="button" id="btnDescNext">Далее</button>
+          <button class="link-btn" type="button" id="btnDraft">Сохранить черновик</button>
+          <p class="hint">Шаг 2 из 3</p>
+        </div>
+      </section>
+
+      <!-- ============ S05 ПРОВЕРКА ============ -->
+      <section class="screen" data-screen="s05" id="s05">
+        <div class="topbar">
+          <button class="icon-btn" type="button" data-goto="s04"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title">Проверка</h2>
+          <span class="topbar-spacer"></span>
+        </div>
+        <div class="content">
+          <div class="steps">
+            <div class="step done"><span>1</span><small>Категория</small></div>
+            <div class="step-line done"></div>
+            <div class="step done"><span>2</span><small>Описание</small></div>
+            <div class="step-line done"></div>
+            <div class="step active"><span>3</span><small>Проверка</small></div>
+          </div>
+          <h3 class="h-screen">Всё верно?</h3>
+          <p class="sub">Проверьте заявку перед отправкой в управляющую компанию.</p>
+
+          <div class="summary-card">
+            <div class="summary-row">
+              <div><span class="s-label">Категория</span><b id="sumCat">—</b></div>
+              <button class="text-btn" type="button" data-goto="s03">Изменить</button>
+            </div>
+            <div class="summary-block">
+              <span class="s-label">Описание</span>
+              <p id="sumDesc">—</p>
+            </div>
+            <div class="summary-block" id="sumPhotosBlock">
+              <span class="s-label">Фотографии</span>
+              <div class="photo-grid sm" id="sumPhotos"></div>
+            </div>
+            <div class="summary-row">
+              <div><span class="s-label">Адрес</span><b id="sumAddr">—</b></div>
+              <button class="text-btn" type="button" data-goto="s04">Изменить</button>
+            </div>
+            <div class="summary-row">
+              <div><span class="s-label">Контакт для связи</span><b>+375 (29) 123-45-67</b></div>
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="confirmCheck">
+            <span>Подтверждаю достоверность указанных данных</span>
+          </label>
+          <div class="info-box">
+            <svg class="ic"><use href="#i-info"/></svg>
+            <div><b>Получатель: УК «Центральная»</b><br>Ответ поступит в течение 30 минут в рабочее время (пн–пт, 9:00–18:00).</div>
+          </div>
+        </div>
+        <div class="footer-cta">
+          <button class="btn btn-primary btn-block" type="button" id="btnSubmit">Отправить заявку</button>
+          <button class="btn btn-outline btn-block" type="button" data-goto="s04">Изменить</button>
+        </div>
+      </section>
+
+      <!-- ============ S06 УСПЕХ ============ -->
+      <section class="screen" data-screen="s06" id="s06">
+        <div class="topbar">
+          <span class="topbar-spacer"></span>
+          <h2 class="topbar-title">Готово</h2>
+          <button class="icon-btn" type="button" data-goto="s01"><svg class="ic"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="content center-col">
+          <div class="success-ic"><svg class="ic"><use href="#i-check"/></svg></div>
+          <h3 class="h-screen">Заявка создана</h3>
+          <p class="sub center">Мы передали её в управляющую компанию</p>
+          <div class="number-box">
+            <span>Номер заявки</span>
+            <b id="reqNumber">№ 2026-000124</b>
+          </div>
+          <div class="status-note">
+            <span class="chip chip-info">Новая</span>
+            <p>УК ещё не приняла заявку. Мы пришлём уведомление, когда статус изменится.</p>
+          </div>
+        </div>
+        <div class="footer-cta">
+          <button class="btn btn-primary btn-block" type="button" id="btnGoReq">Перейти к заявке</button>
+          <button class="btn btn-outline btn-block" type="button" data-goto="s01">На главную</button>
+          <p class="hint">Напоминание придёт за день до визита мастера</p>
+        </div>
+      </section>
+
+      <!-- ============ S07 КАРТОЧКА ЗАЯВКИ ============ -->
+      <section class="screen" data-screen="s07" id="s07">
+        <div class="topbar">
+          <button class="icon-btn" type="button" data-goto="s02"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title" id="cardTitle">Заявка № 2026-000123</h2>
+          <button class="icon-btn" type="button" data-toast="Уведомления по заявке включены"><svg class="ic"><use href="#i-bell"/></svg></button>
+        </div>
+        <div class="content">
+          <div class="card-head">
+            <span class="chip chip-warn" id="cardChip">В работе</span>
+            <span class="card-updated" id="cardUpdated">Обновлено: сегодня, 09:15</span>
+          </div>
+
+          <div class="timeline" id="timeline"></div>
+
+          <div class="detail-card">
+            <div class="detail-cat" id="cardCat">Сантехника</div>
+            <h3 id="cardTitleText">Протечка крана на кухне</h3>
+            <p class="detail-desc" id="cardDesc"></p>
+            <div class="photo-grid sm" id="cardPhotos"></div>
+            <div class="detail-rows">
+              <div><span>Адрес</span><b id="cardAddr">подъезд 2, этаж 5, кв. 45</b></div>
+              <div><span>Визит мастера</span><b id="cardVisit">сегодня, 14:00–16:00</b></div>
+            </div>
+          </div>
+
+          <div class="comment-card">
+            <div class="comment-head">
+              <span class="uk-avatar">УК</span>
+              <div><b>УК «Центральная»</b><small>Комментарий по заявке</small></div>
+            </div>
+            <p id="ukCommentText">Мастер Игорь Петрович, визит сегодня с 14:00 до 16:00.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="button" id="btnRate">Оценить работу</button>
+          <p class="hint" id="rateHint">Оценка станет доступна после выполнения работ</p>
+          <button class="btn btn-outline btn-block" type="button" data-toast="Чат с управляющей компанией появится в следующих версиях">Написать в УК</button>
+        </div>
+      </section>
+
+      <!-- ============ S08 ОЦЕНКА ============ -->
+      <section class="screen" data-screen="s08" id="s08">
+        <div class="topbar">
+          <button class="icon-btn" type="button" data-goto="s07"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title">Оценка работы</h2>
+          <span class="topbar-spacer"></span>
+        </div>
+        <div class="content">
+          <h3 class="h-screen">Как мы справились?</h3>
+          <p class="sub">Заявка <b id="rateReqNum">№ 2026-000123</b> выполнена. Ваша оценка поможет нам улучшить сервис.</p>
+
+          <div class="stars" id="stars" role="radiogroup" aria-label="Оценка от 1 до 5">
+            <button class="star" type="button" data-star="1" aria-label="1 звезда"><svg class="ic"><use href="#i-star"/></svg></button>
+            <button class="star" type="button" data-star="2" aria-label="2 звезды"><svg class="ic"><use href="#i-star"/></svg></button>
+            <button class="star" type="button" data-star="3" aria-label="3 звезды"><svg class="ic"><use href="#i-star"/></svg></button>
+            <button class="star" type="button" data-star="4" aria-label="4 звезды"><svg class="ic"><use href="#i-star"/></svg></button>
+            <button class="star" type="button" data-star="5" aria-label="5 звёзд"><svg class="ic"><use href="#i-star"/></svg></button>
+          </div>
+          <p class="star-label" id="starLabel">Нажмите на звезду, чтобы оценить работу</p>
+
+          <div class="field">
+            <div class="field-label">Что понравилось?</div>
+            <div class="tags" id="tags">
+              <button class="tag" type="button" data-tag="Быстро">Быстро</button>
+              <button class="tag" type="button" data-tag="Качественно">Качественно</button>
+              <button class="tag" type="button" data-tag="Вежливо">Вежливо</button>
+              <button class="tag" type="button" data-tag="Аккуратно">Аккуратно</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="reviewText">Комментарий <span class="label-note">необязательно</span></label>
+            <textarea class="textarea" id="reviewText" maxlength="300" placeholder="Что понравилось или что стоит улучшить?"></textarea>
+            <div class="counter"><span id="reviewCount">0</span>/300</div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="anonCheck">
+            <span>Отправить оценку анонимно</span>
+          </label>
+        </div>
+        <div class="footer-cta">
+          <button class="btn btn-primary btn-block" type="button" id="btnSendReview">Отправить оценку</button>
+          <button class="link-btn" type="button" id="btnSkipReview">Пропустить</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="panel-badge">Интерактивный прототип · Задание 1</div>
+    <h1>CommunityConnect</h1>
+    <p class="panel-lead">Сквозной сценарий: подача заявки в управляющую компанию, отслеживание статуса и оценка выполненной работы.</p>
+    <div class="panel-block">
+      <div class="panel-label">Текущий экран</div>
+      <div class="panel-screen" id="panelScreen">S00 «Вход»</div>
+    </div>
+    <div class="panel-block">
+      <div class="panel-label">Демо-панель · статус заявки</div>
+      <div class="demo-status" id="demoStatus">
+        <button type="button" data-status="new">Новая</button>
+        <button type="button" data-status="accepted">Принята</button>
+        <button type="button" data-status="in_progress">В работе</button>
+        <button type="button" data-status="done">Выполнена</button>
+      </div>
+      <button class="panel-btn" type="button" id="btnReset">Сбросить прототип</button>
+    </div>
+    <div class="panel-block">
+      <div class="panel-label">Подсказки</div>
+      <ul class="panel-list">
+        <li>Основной путь: Вход → Главная → Создать заявку → Категория → Описание → Проверка → Успех → Карточка → Оценка.</li>
+        <li>Статус открытой заявки меняется в демо-панели. Кнопка «Оценить работу» активируется при статусе «Выполнена».</li>
+        <li>Мобильный режим без панели: добавьте к адресу <code>?embed=1</code>.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
